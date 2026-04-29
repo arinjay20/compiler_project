@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compiler Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="brand">
+                    <div class="logo-icon">C</div>
+                    <span>Visualizer</span>
+                </div>
+                <div class="actions">
+                    <button id="compileBtn" class="primary-btn">Start Compilation Pipeline</button>
+                    <div class="user-profile"></div>
+                </div>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Left: Editor -->
+                <section class="editor-pane glass-panel">
+                    <div class="panel-header">
+                        <div class="tab active">sample_input.c</div>
+                    </div>
+                    <div class="editor-wrapper">
+                        <div class="line-numbers"></div>
+                        <textarea id="codeInput" spellcheck="false" placeholder="Write your C code here...">void main() {
+    int a;
+    int b;
+    int c;
+    int x;
+    int i;
+    int y;
+    
+    a = 10;
+    b = 20;
+    i = 0;
+    
+    while (i < 10) {
+        c = a + b;
+        y = c * 2;
+        x = x + i;
+        i = i + 1;
+    }
+    
+    x = 100;
+}</textarea>
+                    </div>
+                </section>
+
+                <!-- Right: Visualizer -->
+                <section class="visualizer-pane" id="resultsSection">
+                    <div class="result-tabs">
+                        <button class="tab-btn active" data-tab="phase1">Lexer</button>
+                        <button class="tab-btn" data-tab="phase2">Parser / TAC</button>
+                        <button class="tab-btn" data-tab="phase3">Optimizer</button>
+                    </div>
+
+                    <div class="tab-content-area">
+                        <div class="empty-state" id="emptyState">
+                            <div class="empty-icon">📂</div>
+                            <h3>No Active Pipeline</h3>
+                            <p>Launch the compiler to populate the results.</p>
+                        </div>
+
+                        <!-- Phase 1 -->
+                        <div class="phase-tab-content active" id="phase1">
+                            <div class="card-header">
+                                <span class="phase-tag lexer-tag">Phase 1</span>
+                                <h2>Lexical Tokens</h2>
+                            </div>
+                            <pre id="tokensOut" class="code-display"></pre>
+                        </div>
+
+                        <!-- Phase 2 -->
+                        <div class="phase-tab-content" id="phase2">
+                            <div class="card-header">
+                                <span class="phase-tag parser-tag">Phase 2</span>
+                                <h2>Intermediate Representation</h2>
+                            </div>
+                            <div class="dual-grid">
+                                <div class="sub-card">
+                                    <h3>Symbol Table</h3>
+                                    <pre id="symbolsOut" class="code-display"></pre>
+                                </div>
+                                <div class="sub-card">
+                                    <h3>Three-Address Code</h3>
+                                    <pre id="tacOut" class="code-display"></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Phase 3 -->
+                        <div class="phase-tab-content" id="phase3">
+                            <div class="card-header">
+                                <span class="phase-tag optimizer-tag">Phase 3</span>
+                                <h2>Code Optimization Comparison</h2>
+                            </div>
+                            <div class="comparison-grid">
+                                <div class="comparison-card">
+                                    <h3>Original Three-Address Code</h3>
+                                    <pre id="originalTacOut" class="code-display"></pre>
+                                </div>
+                                <div class="comparison-card">
+                                    <h3>Optimized Execution Block</h3>
+                                    <div id="optimizedOut" class="optimization-visualizer"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
